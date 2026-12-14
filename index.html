@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReLoop — Recircuit India E-Waste Matching</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="#home" class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">♻</span>
+        <span>ReLoop <span class="hidden text-xs font-medium text-emerald-400 sm:inline">Recircuit India</span></span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+        <a href="#home" class="transition hover:text-emerald-400">Home</a>
+        <a href="#centres" class="transition hover:text-emerald-400">Centres</a>
+        <a href="#request" class="transition hover:text-emerald-400">Register Device</a>
+        <a href="#track" class="transition hover:text-emerald-400">Track</a>
+        <a href="#admin" class="rounded-lg bg-slate-800 px-3 py-1.5 text-slate-100 transition hover:bg-slate-700">Admin Desk</a>
+      </nav>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="inline-flex items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-800 md:hidden">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-900 px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-slate-300">
+        <a href="#home" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-800">Home</a>
+        <a href="#centres" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-800">Centres</a>
+        <a href="#request" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-800">Register Device</a>
+        <a href="#track" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-800">Track</a>
+        <a href="#admin" class="mobile-nav-link rounded-md px-2 py-1.5 hover:bg-slate-800">Admin Desk</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2"></div>
+
+  <main class="mx-auto max-w-6xl space-y-20 px-4 py-10 sm:px-6 sm:py-14">
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/40 p-6 sm:p-10">
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="engine-badge" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400 ring-1 ring-emerald-500/30">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Vercel API Ready
+        </span>
+        <span class="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-300">DSA Matching Microproject</span>
+      </div>
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-5 lg:col-span-7">
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Route e-waste to verified <span class="text-emerald-400">Indian recycling centres</span>.
+          </h1>
+          <p class="max-w-xl text-base text-slate-300 sm:text-lg">
+            Match discarded electronics to certified collection hubs using a 5-signal scoring engine backed by Vercel Serverless Functions with browser persistence.
+          </p>
+
+          <form id="hero-search-form" class="flex flex-col gap-3 sm:flex-row">
+            <input id="hero-city-input" type="text" placeholder="Search city (e.g., Delhi, Bengaluru, Mumbai)..." class="w-full flex-1 rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-3 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" />
+            <button type="submit" class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400">
+              Find Centres →
+            </button>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div id="hero-centre-count" class="text-2xl font-bold text-white">10</div>
+            <div class="text-xs text-slate-400">demo centre records</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div id="hero-city-count" class="text-2xl font-bold text-emerald-400">10</div>
+            <div class="text-xs text-slate-400">sample cities</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+            <div class="text-2xl font-bold text-sky-400">5</div>
+            <div class="text-xs text-slate-400">matching signals (city, device, capacity, SLA, rating)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Centres -->
+    <section id="centres" class="space-y-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="text-2xl font-bold text-white sm:text-3xl">Centres around India</h2>
+          <p class="mt-1 text-sm text-slate-400">Filter certified e-waste drop-off and refurbishment centres by city or accepted device type.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="filter-city" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none">
+            <option value="">All Cities</option>
+          </select>
+          <select id="filter-category" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-emerald-500 focus:outline-none">
+            <option value="">All Devices</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Smartphone">Smartphone</option>
+            <option value="Battery">Battery</option>
+            <option value="Appliance">Appliance</option>
+            <option value="Server/IT">Server/IT</option>
+          </select>
+          <button id="clear-filters-btn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800">
+            Reset
+          </button>
+        </div>
+      </div>
+      <div id="centres-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Register & Track -->
+    <section class="grid gap-8 lg:grid-cols-12">
+      <div id="request" class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 lg:col-span-7">
+        <h2 class="text-2xl font-bold text-white">Register a Device</h2>
+        <p class="mt-1 text-sm text-slate-400">Submit a device to auto-match with the highest-scoring centre and generate a tracking ID.</p>
+
+        <form id="register-device-form" class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-slate-300">Device Category</label>
+            <select id="req-category" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+              <option value="Laptop">Laptop</option>
+              <option value="Smartphone">Smartphone</option>
+              <option value="Battery">Battery</option>
+              <option value="Appliance">Appliance</option>
+              <option value="Server/IT">Server/IT</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-slate-300">City</label>
+            <select id="req-city" required class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-slate-300">Brand &amp; Model</label>
+            <input id="req-model" type="text" required placeholder="e.g., ThinkPad T480" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-slate-300">Condition</label>
+            <select id="req-condition" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none">
+              <option value="Working">Working (Refurbishable)</option>
+              <option value="Damaged">Damaged / Parts</option>
+              <option value="Dead">Dead / Raw Recycling</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-xs font-medium text-slate-300">Contact Name</label>
+            <input id="req-owner" type="text" required placeholder="e.g., Aarav Sharma" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400">
+              Create demo request →
+            </button>
+          </div>
+        </form>
+        <div id="register-result" class="mt-5 hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm"></div>
+      </div>
+
+      <div id="track" class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 lg:col-span-5">
+        <h2 class="text-2xl font-bold text-white">Track Request</h2>
+        <p class="mt-1 text-sm text-slate-400">Enter a tracking ID (try <code class="rounded bg-slate-800 px-1.5 py-0.5 text-emerald-300">EW-261214-1042</code>).</p>
+
+        <form id="track-form" class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <input id="track-id-input" type="text" required placeholder="EW-261214-1042" class="w-full flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm uppercase text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+          <button type="submit" class="rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
+            Check status →
+          </button>
+        </form>
+        <div id="track-result" class="mt-6 rounded-2xl border border-slate-800 bg-slate-950/70 p-4 text-sm text-slate-300">
+          Enter a request ID above or click any ID in the Admin Desk queue to inspect its match breakdown.
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Desk -->
+    <section id="admin" class="space-y-8 rounded-3xl border border-slate-800 bg-slate-900/50 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Local Demo / Admin Desk</h2>
+          <p class="mt-1 text-sm text-slate-400">Manage the persisted directory, advance queued requests, or reset demo state.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="refresh-queue-btn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800">
+            Refresh ↻
+          </button>
+          <button id="reset-demo-btn" type="button" class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20">
+            Reset Demo Data
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+          <div class="text-xs font-medium text-slate-400">Centres</div>
+          <div id="kpi-centres" class="mt-1 text-2xl font-bold text-white">0</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+          <div class="text-xs font-medium text-slate-400">Devices</div>
+          <div id="kpi-devices" class="mt-1 text-2xl font-bold text-sky-400">0</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+          <div class="text-xs font-medium text-slate-400">Waiting</div>
+          <div id="kpi-waiting" class="mt-1 text-2xl font-bold text-amber-400">0</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+          <div class="text-xs font-medium text-slate-400">Completed</div>
+          <div id="kpi-completed" class="mt-1 text-2xl font-bold text-emerald-400">0</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-lg font-semibold text-white">Recent device requests (Request Queue)</h3>
+        <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/80">
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="border-b border-slate-800 text-xs uppercase text-slate-400">
+              <tr>
+                <th class="px-4 py-3">Tracking ID</th>
+                <th class="px-4 py-3">Device</th>
+                <th class="px-4 py-3">City</th>
+                <th class="px-4 py-3">Matched Centre (Score)</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="queue-tbody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5 lg:col-span-5">
+          <h3 class="text-lg font-semibold text-white">Add a Demo Centre</h3>
+          <form id="add-centre-form" class="mt-4 space-y-3">
+            <input id="centre-name" type="text" required placeholder="Centre Name (e.g., GreenGrid Hub)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+            <div class="grid grid-cols-2 gap-3">
+              <input id="centre-city" type="text" required placeholder="City (e.g., Surat)" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+              <input id="centre-capacity" type="number" min="5" max="500" value="40" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <select id="centre-sla" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                <option value="24">24h Turnaround</option>
+                <option value="48">48h Turnaround</option>
+                <option value="72">72h Turnaround</option>
+              </select>
+              <input id="centre-rating" type="number" step="0.1" min="3.0" max="5.0" value="4.7" required class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-slate-400">Accepted Categories (comma-separated)</label>
+              <input id="centre-cats" type="text" required value="Laptop, Smartphone, Battery" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400">
+              Add demo listing +
+            </button>
+          </form>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-5 lg:col-span-7">
+          <h3 class="text-lg font-semibold text-white">Manage demo centre records (Persisted Directory)</h3>
+          <div id="manage-centres-list" class="mt-4 max-h-80 space-y-2.5 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'reloop_vercel_state_v1';
+
+      const FALLBACK_CENTRES = [
+        { id: 'c1', name: 'EcoCycle Okhla Hub', city: 'Delhi', categories: ['Laptop', 'Smartphone', 'Server/IT', 'Battery'], capacity: 85, slaHours: 24, rating: 4.8, active: true },
+        { id: 'c2', name: 'Sahyadri E-Waste Works', city: 'Mumbai', categories: ['Laptop', 'Smartphone', 'Appliance'], capacity: 70, slaHours: 24, rating: 4.7, active: true },
+        { id: 'c3', name: 'Silicon Valley GreenNode', city: 'Bengaluru', categories: ['Laptop', 'Server/IT', 'Smartphone', 'Battery'], capacity: 110, slaHours: 24, rating: 4.9, active: true },
+        { id: 'c4', name: 'Coromandel Recircuit', city: 'Chennai', categories: ['Appliance', 'Laptop', 'Battery'], capacity: 60, slaHours: 48, rating: 4.6, active: true },
+        { id: 'c5', name: 'Deccan Reclaim Lab', city: 'Hyderabad', categories: ['Server/IT', 'Laptop', 'Smartphone'], capacity: 90, slaHours: 24, rating: 4.8, active: true },
+        { id: 'c6', name: 'Hooghly CleanTech Depot', city: 'Kolkata', categories: ['Laptop', 'Smartphone', 'Appliance', 'Battery'], capacity: 55, slaHours: 48, rating: 4.5, active: true },
+        { id: 'c7', name: 'Mula-Mutha Circuit Care', city: 'Pune', categories: ['Laptop', 'Smartphone', 'Server/IT'], capacity: 75, slaHours: 24, rating: 4.7, active: true },
+        { id: 'c8', name: 'Sabarmati GreenLoop', city: 'Ahmedabad', categories: ['Appliance', 'Battery', 'Smartphone'], capacity: 50, slaHours: 48, rating: 4.4, active: true },
+        { id: 'c9', name: 'PinkCity E-Recovery', city: 'Jaipur', categories: ['Smartphone', 'Laptop', 'Appliance'], capacity: 45, slaHours: 72, rating: 4.5, active: true },
+        { id: 'c10', name: 'Malabar Coastal Recycle', city: 'Kochi', categories: ['Laptop', 'Smartphone', 'Battery', 'Appliance'], capacity: 65, slaHours: 48, rating: 4.6, active: true }
+      ];
+
+      const FALLBACK_REQUESTS = [
+        { id: 'EW-261214-1042', owner: 'Ananya Verma', category: 'Laptop', model: 'Dell XPS 13', condition: 'Working', city: 'Delhi', centreId: 'c1', centreName: 'EcoCycle Okhla Hub', score: 96, status: 'Waiting', createdAt: '2026-12-14 10:15' },
+        { id: 'EW-261214-2088', owner: 'Rohan Nair', category: 'Server/IT', model: 'HP ProLiant DL360', condition: 'Damaged', city: 'Bengaluru', centreId: 'c3', centreName: 'Silicon Valley GreenNode', score: 98, status: 'In Transit', createdAt: '2026-12-14 11:30' },
+        { id: 'EW-261214-3190', owner: 'Meera Iyer', category: 'Smartphone', model: 'Pixel 7a', condition: 'Dead', city: 'Mumbai', centreId: 'c2', centreName: 'Sahyadri E-Waste Works', score: 93, status: 'Completed', createdAt: '2026-12-14 14:05' },
+        { id: 'EW-261214-4512', owner: 'Kabir Das', category: 'Battery', model: 'UPS 12V Pack', condition: 'Dead', city: 'Kolkata', centreId: 'c6', centreName: 'Hooghly CleanTech Depot', score: 88, status: 'Waiting', createdAt: '2026-12-14 16:40' }
+      ];
+
+      let state = { centres: [], requests: [] };
+      let apiOnline = false;
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.centres) && Array.isArray(parsed.requests)) return parsed;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveLocal() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function showToast(msg, type) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors = type === 'error'
+          ? 'border-rose-500/40 bg-rose-950/90 text-rose-200'
+          : 'border-emerald-500/40 bg-slate-900/95 text-emerald-200';
+        el.className = 'pointer-events-auto rounded-xl border px-4 py-3 text-xs font-medium shadow-lg backdrop-blur transition ' + colors;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+
+      function scoreCentreLocal(centre, city, category) {
+        if (!centre.active) return -1;
+        const cityPts = centre.city.toLowerCase() === city.toLowerCase() ? 40 : 10;
+        const catPts = centre.categories.includes(category) ? 25 : 0;
+        const capPts = Math.min(15, Math.round((centre.capacity / 100) * 15));
+        const slaPts = centre.slaHours <= 24 ? 10 : centre.slaHours <= 48 ? 7 : 4;
+        const ratingPts = Math.round((centre.rating / 5) * 10);
+        return cityPts + catPts + capPts + slaPts + ratingPts;
+      }
+
+      function findBestLocal(city, category) {
+        let best = null, bestScore = -1;
+        for (const c of state.centres) {
+          const s = scoreCentreLocal(c, city, category);
+          if (s > bestScore) { bestScore = s; best = c; }
+        }
+        return { centre: best, score: bestScore };
+      }
+
+      function getUniqueCities() {
+        return Array.from(new Set(state.centres.map(c => c.city))).sort();
+      }
+
+      function populateCityDropdowns() {
+        const cities = getUniqueCities();
+        const filterCity = document.getElementById('filter-city');
+        const reqCity = document.getElementById('req-city');
+        const curF = filterCity.value, curR = reqCity.value;
+        filterCity.innerHTML = '<option value="">All Cities</option>' + cities.map(c => `<option value="${c}">${c}</option>`).join('');
+        reqCity.innerHTML = cities.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (cities.includes(curF)) filterCity.value = curF;
+        if (cities.includes(curR)) reqCity.value = curR;
+      }
+
+      function statusBadge(status) {
+        if (status === 'Completed') return 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30';
+        if (status === 'In Transit') return 'bg-sky-500/15 text-sky-300 ring-sky-500/30';
+        return 'bg-amber-500/15 text-amber-300 ring-amber-500/30';
+      }
+
+      function renderCentres() {
+        const cityFilter = document.getElementById('filter-city').value.trim().toLowerCase();
+        const catFilter = document.getElementById('filter-category').value;
+        const grid = document.getElementById('centres-grid');
+        const filtered = state.centres.filter(c => {
+          const matchCity = !cityFilter || c.city.toLowerCase().includes(cityFilter);
+          const matchCat = !catFilter || c.categories.includes(catFilter);
+          return matchCity && matchCat && c.active;
+        });
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="col-span-full rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center text-sm text-slate-400">No active centres match your current filter.</div>';
+          return;
+        }
+        grid.innerHTML = filtered.map(c => `
+          <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition hover:border-emerald-500/40">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-semibold text-white">${c.name}</h3>
+                <span class="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">★ ${Number(c.rating).toFixed(1)}</span>
+              </div>
+              <p class="mt-1 text-xs font-medium text-slate-400">${c.city} · ${c.slaHours}h SLA · Cap ${c.capacity}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${c.categories.map(cat => `<span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-300">${cat}</span>`).join('')}
+              </div>
+            </div>
+            <button type="button" data-select-city="${c.city}" class="mt-4 w-full rounded-xl border border-slate-700 bg-slate-950/60 py-2 text-xs font-semibold text-emerald-400 transition hover:bg-emerald-500 hover:text-slate-950">
+              Route Device Here →
+            </button>
+          </article>
+        `).join('');
+      }
+
+      function renderAdmin() {
+        document.getElementById('hero-centre-count').textContent = state.centres.length;
+        document.getElementById('hero-city-count').textContent = getUniqueCities().length;
+        document.getElementById('kpi-centres').textContent = state.centres.filter(c => c.active).length;
+        document.getElementById('kpi-devices').textContent = state.requests.length;
+        document.getElementById('kpi-waiting').textContent = state.requests.filter(r => r.status === 'Waiting').length;
+        document.getElementById('kpi-completed').textContent = state.requests.filter(r => r.status === 'Completed').length;
+
+        const tbody = document.getElementById('queue-tbody');
+        tbody.innerHTML = state.requests.map(r => `
+          <tr class="hover:bg-slate-900/50">
+            <td class="px-4 py-3 font-mono text-xs font-semibold text-emerald-300">
+              <button type="button" data-track-id="${r.id}" class="underline decoration-emerald-500/40 hover:text-emerald-200">${r.id}</button>
+            </td>
+            <td class="px-4 py-3 text-white">${r.model} <span class="text-xs text-slate-400">(${r.category})</span></td>
+            <td class="px-4 py-3 text-slate-300">${r.city}</td>
+            <td class="px-4 py-3 text-slate-300">${r.centreName} <span class="text-xs text-emerald-400">(${r.score}/100)</span></td>
+            <td class="px-4 py-3"><span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${statusBadge(r.status)}">${r.status}</span></td>
+            <td class="px-4 py-3 text-right">
+              <button type="button" data-advance-id="${r.id}" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800">
+                ${r.status === 'Completed' ? 'Done ✓' : 'Advance →'}
+              </button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.getElementById('manage-centres-list').innerHTML = state.centres.map(c => `
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2.5 text-sm">
+            <div class="min-w-0">
+              <div class="truncate font-medium ${c.active ? 'text-white' : 'text-slate-500 line-through'}">${c.name}</div>
+              <div class="text-xs text-slate-400">${c.city} · Cap ${c.capacity} · ${c.slaHours}h</div>
+            </div>
+            <div class="flex shrink-0 items-center gap-2">
+              <button type="button" data-toggle-centre="${c.id}" class="rounded-lg border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-200 hover:bg-slate-800">${c.active ? 'Pause' : 'Enable'}</button>
+              <button type="button" data-delete-centre="${c.id}" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-300 hover:bg-rose-500/20">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderTrackResult(id) {
+        const box = document.getElementById('track-result');
+        const req = state.requests.find(r => r.id.toUpperCase() === id.trim().toUpperCase());
+        if (!req) {
+          box.innerHTML = `<div class="text-rose-300">No request found for ID <strong>${id}</strong>. Try <code class="rounded bg-slate-800 px-1">EW-261214-1042</code>.</div>`;
+          return;
+        }
+        const steps = ['Waiting', 'In Transit', 'Completed'];
+        const currentIdx = steps.indexOf(req.status);
+        box.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm font-bold text-emerald-300">${req.id}</span>
+              <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${statusBadge(req.status)}">${req.status}</span>
+            </div>
+            <div class="text-xs text-slate-300">
+              <div><strong>Device:</strong> ${req.model} (${req.category}, ${req.condition})</div>
+              <div><strong>Owner:</strong> ${req.owner} · <strong>City:</strong> ${req.city}</div>
+              <div><strong>Matched Centre:</strong> ${req.centreName} (${req.score}/100 match)</div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              ${steps.map((s, idx) => `<div class="rounded-lg border px-2 py-1.5 text-center text-xs font-medium ${idx <= currentIdx ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-slate-800 bg-slate-900 text-slate-500'}">${s}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAll() {
+        populateCityDropdowns();
+        renderCentres();
+        renderAdmin();
+      }
+
+      async function bootstrap() {
+        const saved = loadLocal();
+        const badge = document.getElementById('engine-badge');
+        try {
+          const hRes = await fetch('/api/health');
+          if (hRes.ok) {
+            apiOnline = true;
+            badge.innerHTML = '<span class="h-2 w-2 rounded-full bg-emerald-400"></span> Vercel Serverless API Active';
+            if (!saved) {
+              const [cRes, rRes] = await Promise.all([fetch('/api/centres'), fetch('/api/requests')]);
+              state.centres = await cRes.json();
+              state.requests = await rRes.json();
+              saveLocal();
+            } else {
+              state = saved;
+            }
+            renderAll();
+            return;
+          }
+        } catch (e) {}
+
+        badge.innerHTML = '<span class="h-2 w-2 rounded-full bg-emerald-400"></span> Local Engine Active (Offline Mode)';
+        state = saved || {
+          centres: JSON.parse(JSON.stringify(FALLBACK_CENTRES)),
+          requests: JSON.parse(JSON.stringify(FALLBACK_REQUESTS))
+        };
+        saveLocal();
+        renderAll();
+      }
+
+      // Listeners
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+      });
+
+      document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('hero-city-input').value.trim();
+        const cities = getUniqueCities();
+        const exact = cities.find(c => c.toLowerCase().includes(q.toLowerCase()));
+        document.getElementById('filter-city').value = exact || '';
+        renderCentres();
+        document.getElementById('centres').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('filter-city').addEventListener('change', renderCentres);
+      document.getElementById('filter-category').addEventListener('change', renderCentres);
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        document.getElementById('filter-city').value = '';
+        document.getElementById('filter-category').value = '';
+        renderCentres();
+      });
+
+      document.getElementById('centres-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-select-city]');
+        if (!btn) return;
+        document.getElementById('req-city').value = btn.getAttribute('data-select-city');
+        document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('register-device-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          category: document.getElementById('req-category').value,
+          city: document.getElementById('req-city').value,
+          model: document.getElementById('req-model').value.trim(),
+          condition: document.getElementById('req-condition').value,
+          owner: document.getElementById('req-owner').value.trim(),
+          centres: state.centres
+        };
+
+        let created = null;
+        if (apiOnline) {
+          try {
+            const res = await fetch('/api/requests', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) created = await res.json();
+          } catch (err) {}
+        }
+
+        if (!created) {
+          const match = findBestLocal(payload.city, payload.category);
+          if (!match.centre) { showToast('No active centres available.', 'error'); return; }
+          created = {
+            id: `EW-261214-${Math.floor(1000 + Math.random() * 9000)}`,
+            owner: payload.owner,
+            category: payload.category,
+            model: payload.model,
+            condition: payload.condition,
+            city: payload.city,
+            centreId: match.centre.id,
+            centreName: match.centre.name,
+            score: match.score,
+            status: 'Waiting',
+            createdAt: new Date().toISOString().slice(0, 16).replace('T', ' ')
+          };
+        }
+
+        state.requests.unshift(created);
+        saveLocal();
+        renderAdmin();
+
+        const box = document.getElementById('register-result');
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="font-semibold text-emerald-300">Request Registered &amp; Matched!</div><p class="mt-1 text-slate-200">Tracking ID: <strong class="font-mono">${created.id}</strong> · Assigned to <strong>${created.centreName}</strong> (${created.score}/100 match score).</p>`;
+        document.getElementById('track-id-input').value = created.id;
+        renderTrackResult(created.id);
+        e.target.reset();
+        document.getElementById('req-city').value = payload.city;
+        showToast(`Created ${created.id}`);
+      });
+
+      document.getElementById('track-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderTrackResult(document.getElementById('track-id-input').value);
+      });
+
+      document.getElementById('queue-tbody').addEventListener('click', (e) => {
+        const trackBtn = e.target.closest('[data-track-id]');
+        if (trackBtn) {
+          const id = trackBtn.getAttribute('data-track-id');
+          document.getElementById('track-id-input').value = id;
+          renderTrackResult(id);
+          document.getElementById('track').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        const advBtn = e.target.closest('[data-advance-id]');
+        if (advBtn) {
+          const id = advBtn.getAttribute('data-advance-id');
+          const req = state.requests.find(r => r.id === id);
+          if (!req) return;
+          if (req.status === 'Waiting') req.status = 'In Transit';
+          else if (req.status === 'In Transit') req.status = 'Completed';
+          saveLocal();
+          renderAdmin();
+          if (document.getElementById('track-id-input').value.toUpperCase() === id) renderTrackResult(id);
+          showToast(`${id} → ${req.status}`);
+        }
+      });
+
+      document.getElementById('add-centre-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('centre-name').value.trim(),
+          city: document.getElementById('centre-city').value.trim(),
+          capacity: Number(document.getElementById('centre-capacity').value) || 40,
+          slaHours: Number(document.getElementById('centre-sla').value) || 24,
+          rating: Number(document.getElementById('centre-rating').value) || 4.7,
+          categories: document.getElementById('centre-cats').value.split(',').map(s => s.trim()).filter(Boolean)
+        };
+
+        let created = null;
+        if (apiOnline) {
+          try {
+            const res = await fetch('/api/centres', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) created = await res.json();
+          } catch (err) {}
+        }
+
+        if (!created) {
+          created = Object.assign({ id: 'c' + Date.now(), active: true }, payload);
+        }
+
+        state.centres.unshift(created);
+        saveLocal();
+        renderAll();
+        e.target.reset();
+        showToast(`Added ${created.name}`);
+      });
+
+      document.getElementById('manage-centres-list').addEventListener('click', (e) => {
+        const tBtn = e.target.closest('[data-toggle-centre]');
+        if (tBtn) {
+          const c = state.centres.find(item => item.id === tBtn.getAttribute('data-toggle-centre'));
+          if (c) { c.active = !c.active; saveLocal(); renderAll(); showToast(`${c.name} ${c.active ? 'enabled' : 'paused'}`); }
+          return;
+        }
+        const dBtn = e.target.closest('[data-delete-centre]');
+        if (dBtn) {
+          state.centres = state.centres.filter(item => item.id !== dBtn.getAttribute('data-delete-centre'));
+          saveLocal();
+          renderAll();
+          showToast('Centre removed');
+        }
+      });
+
+      document.getElementById('refresh-queue-btn').addEventListener('click', () => {
+        renderAdmin();
+        showToast('Queue refreshed');
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        state = {
+          centres: JSON.parse(JSON.stringify(FALLBACK_CENTRES)),
+          requests: JSON.parse(JSON.stringify(FALLBACK_REQUESTS))
+        };
+        saveLocal();
+        renderAll();
+        showToast('Demo data reset');
+      });
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>
